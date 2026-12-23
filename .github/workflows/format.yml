@@ -6,6 +6,8 @@ on:
       - main
   workflow_dispatch:
 
+permissions: {}
+
 concurrency:
   group: format-${{ github.ref }}
   cancel-in-progress: true
@@ -14,15 +16,19 @@ jobs:
   swift_format:
     name: swift-format
     runs-on: macos-26
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Required by stefanzweifel/git-auto-commit-action v7 to push commits back to main.
+          # This workflow only runs on push to main and manual workflow_dispatch.
+          persist-credentials: true
       - name: Xcode Select
         run: sudo xcode-select -s /Applications/Xcode_26.6.app
       - name: Format
         run: make format
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: Run swift-format
           branch: 'main'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
