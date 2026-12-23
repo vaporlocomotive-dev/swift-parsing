@@ -1,13 +1,13 @@
 {
-  "originHash" : "b8682349ddb8df2f031486450e17fdd9833bed70e0043fb4795a71c96f1303c2",
+  "originHash" : "4614d2886bd1e4529f845d9a6a09e7a1badfd5599af4bbfb4ecb469a76d212c5",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-argument-parser",
       "state" : {
-        "revision" : "6b2aa2748a7881eebb9f84fb10c01293e15b52ca",
-        "version" : "0.5.0"
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/google/swift-benchmark",
       "state" : {
-        "revision" : "a0564bf88df5f94eec81348a2f089494c6b28d80",
-        "version" : "0.1.1"
+        "revision" : "8163295f6fe82356b0bcf8e1ab991645de17d096",
+        "version" : "0.1.2"
       }
     },
     {
